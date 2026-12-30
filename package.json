@@ -1,0 +1,50 @@
+{
+	"name": "cdisc-validation-engine",
+	"version": "1.0.0",
+	"description": "TypeScript validation engine for clinical data, compatible with CDISC Rules Engine format",
+	"keywords": [
+		"cdisc",
+		"validation",
+		"clinical-trials",
+		"clinical-data",
+		"sdtm",
+		"adam",
+		"define-xml",
+		"rules-engine",
+		"data-quality"
+	],
+	"author": "S.Densham",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/SDen99/cdisc-validation-engine.git"
+	},
+	"bugs": {
+		"url": "https://github.com/SDen99/cdisc-validation-engine/issues"
+	},
+	"homepage": "https://github.com/SDen99/cdisc-validation-engine#readme",
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"sideEffects": false,
+	"scripts": {
+		"build": "tsc",
+		"check": "tsc --noEmit",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"prepublishOnly": "npm run build"
+	},
+	"devDependencies": {
+		"typescript": "^5.8.3",
+		"vitest": "^3.2.7"
+	},
+	"files": [
+		"dist"
+	]
+}
