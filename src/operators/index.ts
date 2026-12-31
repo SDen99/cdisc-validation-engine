@@ -7,7 +7,7 @@
 
 import type { OperatorFn, OperatorDefinition } from '../types';
 import { is_contained_by, is_not_contained_by } from './codelist';
-import { empty, non_empty } from './nullEmpty';
+import { empty, non_empty, exists } from './nullEmpty';
 import {
 	equal_to,
 	not_equal_to,
@@ -69,6 +69,12 @@ const operatorDefinitions: OperatorDefinition[] = [
 		name: 'non_empty',
 		description: 'Check if value is non-empty',
 		fn: non_empty,
+		requiresValue: false
+	},
+	{
+		name: 'exists',
+		description: 'Check if column/variable exists in the dataset',
+		fn: exists,
 		requiresValue: false
 	},
 
@@ -243,7 +249,7 @@ export function registerOperator(definition: OperatorDefinition): void {
 
 // Re-export individual operators for direct use
 export { is_contained_by, is_not_contained_by } from './codelist';
-export { empty, non_empty } from './nullEmpty';
+export { empty, non_empty, exists } from './nullEmpty';
 export {
 	equal_to,
 	not_equal_to,

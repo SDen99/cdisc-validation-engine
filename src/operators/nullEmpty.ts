@@ -33,3 +33,21 @@ export const empty: OperatorFn = (value: unknown, _expected?: unknown): boolean 
 export const non_empty: OperatorFn = (value: unknown, _expected?: unknown): boolean => {
 	return !empty(value, _expected);
 };
+
+/**
+ * Check if a variable/column exists in the dataset.
+ * Returns true if the value is NOT undefined (i.e., the column exists).
+ *
+ * This is used by CDISC rules like CORE-000012 which check that certain
+ * variables should NOT exist in a domain (e.g., AEOCCUR in AE).
+ *
+ * Note: Unlike `non_empty`, this returns true even for null/empty string values,
+ * as long as the column exists in the schema.
+ *
+ * @param value - The value to check (undefined means column doesn't exist)
+ * @param _expected - Unused (required by OperatorFn signature)
+ * @returns true if column exists (value is not undefined)
+ */
+export const exists: OperatorFn = (value: unknown, _expected?: unknown): boolean => {
+	return value !== undefined;
+};

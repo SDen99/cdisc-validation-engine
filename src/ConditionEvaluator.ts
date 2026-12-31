@@ -105,6 +105,32 @@ export function evaluateCondition(
 }
 
 /**
+ * Check if a value is a column reference wrapper.
+ * Column references are created by expandWildcards when a --VARNAME in a value position
+ * is expanded. The wrapper format is: { $column: "COLUMNNAME" }
+ */
+export function isColumnReference(value: unknown): value is { $column: string } {
+	return (
+		typeof value === 'object' &&
+		value !== null &&
+		'$column' in value &&
+		typeof (value as { $column: unknown }).$column === 'string'
+	);
+}
+
+/**
+ * Resolve a condition value, handling column references.
+ * If value is a column reference wrapper, return the value from that column in the row.
+ * Otherwise return the value as-is.
+ */
+function resolveValue(value: unknown, row: DataRow): unknown {
+	if (isColumnReference(value)) {
+		return row[value.$column];
+	}
+	return value;
+}
+
+/**
  * Evaluate a single condition against a data row.
  *
  * @param condition - The single condition to evaluate
@@ -121,6 +147,9 @@ function evaluateSingleCondition(
 
 	// Get the value from the row
 	const rowValue = row[name];
+
+	// Resolve the expected value (may be a column reference)
+	const resolvedValue = resolveValue(value, row);
 
 	// Get the operator function
 	const operatorFn = getOperator(operator);
@@ -139,7 +168,7 @@ function evaluateSingleCondition(
 	// Operators return true when the CHECK condition is TRUE (violation detected)
 	// e.g., is_not_contained_by returns true when value is NOT in codelist
 	try {
-		return operatorFn(rowValue, value, context);
+		return operatorFn(rowValue, resolvedValue, context);
 	} catch (err) {
 		if (err instanceof OperatorEvaluationError) {
 			// The operator couldn't evaluate this input at all (malformed regex, non-numeric

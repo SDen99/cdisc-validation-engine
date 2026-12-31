@@ -10,18 +10,38 @@
 
 /** CDISC (space) → Internal (underscore) mapping */
 const cdiscToInternalMap = new Map<string, string>([
+	// Top-level fields
 	['Rule Type', 'Rule_Type'],
 	['Output Variables', 'Output_Variables'],
 	['Target Variable', 'Target_Variable'],
-	['Rule Identifier', 'Rule_Identifier']
+	['Match Datasets', 'Match_Datasets'],
+	['Grouping Variables', 'Grouping_Variables'],
+	// Nested fields in Authorities/References
+	['Rule Identifier', 'Rule_Identifier'],
+	['Cited Guidance', 'Cited_Guidance'],
+	['Release Notes', 'Release_Notes'],
+	['Validator Rule Message', 'Validator_Rule_Message'],
+	// Scope fields
+	['Use Case', 'Use_Case'],
+	['Data Structures', 'Data_Structures']
 ]);
 
 /** Internal (underscore) → CDISC (space) mapping */
 const internalToCdiscMap = new Map<string, string>([
+	// Top-level fields
 	['Rule_Type', 'Rule Type'],
 	['Output_Variables', 'Output Variables'],
 	['Target_Variable', 'Target Variable'],
-	['Rule_Identifier', 'Rule Identifier']
+	['Match_Datasets', 'Match Datasets'],
+	['Grouping_Variables', 'Grouping Variables'],
+	// Nested fields in Authorities/References
+	['Rule_Identifier', 'Rule Identifier'],
+	['Cited_Guidance', 'Cited Guidance'],
+	['Release_Notes', 'Release Notes'],
+	['Validator_Rule_Message', 'Validator Rule Message'],
+	// Scope fields
+	['Use_Case', 'Use Case'],
+	['Data_Structures', 'Data Structures']
 ]);
 
 /**

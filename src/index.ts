@@ -1,5 +1,5 @@
 /**
- * cdisc-validation-engine
+ * @sden99/validation-engine
  *
  * TypeScript validation engine for clinical data,
  * compatible with CDISC Rules Engine format.
@@ -63,7 +63,8 @@ export {
 	findFailingRows,
 	evaluateWithDetails,
 	getAndClearErrors,
-	setCurrentRuleId
+	setCurrentRuleId,
+	isColumnReference
 } from './ConditionEvaluator';
 
 // =============================================================================
@@ -84,6 +85,7 @@ export {
 	// Null/Empty operators
 	empty,
 	non_empty,
+	exists,
 
 	// Comparison operators
 	equal_to,
@@ -127,6 +129,13 @@ export {
 // =============================================================================
 
 export { cdiscToInternal, internalToCdisc } from './utils/yamlFieldMapper';
+
+export {
+	normalizeRule,
+	normalizeRules,
+	expandWildcards,
+	hasWildcards
+} from './utils/cdiscRuleNormalizer';
 
 export {
 	validateImportedRule,

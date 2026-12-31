@@ -1,6 +1,6 @@
 {
 	"name": "cdisc-validation-engine",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"description": "TypeScript validation engine for clinical data, compatible with CDISC Rules Engine format",
 	"keywords": [
 		"cdisc",
